@@ -53,6 +53,8 @@ git push
 
 ## Apply
 
+NOTE: the name 'gardner' must be substituted with the actual hostname of the device inside nix flake.
+
 ```sh
 nix run github:nix-darwin/nix-darwin -- switch --flake github:marchesi-m/mac-setup#gardner
 ```

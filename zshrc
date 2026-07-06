@@ -1,3 +1,4 @@
+export PATH="/run/current-system/sw/bin:$PATH"
 export HOMEBREW_PREFIX="/opt/homebrew"
 export PATH="$HOME/curl-7.86.0/bin:$PATH"
 export PATH="$HOMEBREW_PREFIX/bin:$PATH"

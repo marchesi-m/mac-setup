@@ -22,22 +22,23 @@
           # NIX
           # ----------------------------------------------------------------
 
-          nix.enable = true;
-          nix.package = pkgs.nix;
-          nix.settings.experimental-features = [ "nix-command" "flakes" ];
-          nix.settings.max-jobs = 4;
-          nix.settings.cores = 4;
-          nix.gc = {
-            automatic = true;
-            interval = { Weekday = 0; Hour = 0; Minute = 0; };
-            options = "--delete-older-than 30d";
-          };
+          nix.enable = false;
+          #nix.package = pkgs.nix;
+          #nix.settings.experimental-features = [ "nix-command" "flakes" ];
+          #nix.settings.max-jobs = 4;
+          #nix.settings.cores = 4;
+          #nix.gc = {
+            #automatic = true;
+            #interval = { Weekday = 0; Hour = 0; Minute = 0; };
+            #options = "--delete-older-than 30d";
+          #};
 
           # ----------------------------------------------------------------
           # SYSTEM PACKAGES
           # ----------------------------------------------------------------
 
           environment.systemPackages = with pkgs; [
+            aws-cdk-cli
             clang
             llvmPackages.libclang
             aerospace
@@ -54,13 +55,13 @@
             hidden-bar
             htop
             jankyborders
-            nodejs
             obsidian
             pnpm
             pyenv
             raycast
             restic
             starship
+            python312
             tree
             uv
             vim
@@ -85,23 +86,32 @@
             upgrade = true;
           };
 
+          # homebrew TBD: cannot yet disinstall apps through this configuration, only install
+
           homebrew.casks = [
             "alacritty"
             "bitwarden"
             "calibre"
             "contraste"
+            "github"
             "docker-desktop"
             "google-chrome"
             "inkscape"
             "slack"
             "stats"
+            "loom"
+            "warp"
             "visual-studio-code"
+            "mongodb-compass"
           ];
 
           homebrew.brews = [
             "imagemagick"
             "pyenv-virtualenv"
             "zsh-autosuggestions"
+            "node"
+            "awscli"
+            "rtk"
           ];
 
           # ----------------------------------------------------------------
@@ -125,7 +135,8 @@
             screencapture.type = "jpg";
             screensaver.askForPasswordDelay = 10;
 
-            loginwindow.LoginwindowText = "Hi, I'm Martina! \nIf you find this MacBook please contact me at marti.marchesi@gmail.com";
+            # Fixed login window text
+            loginwindow.LoginwindowText = "Hi, I'm XXXX! \nIf you find this MacBook please contact me at XXXX@gmail.com";
 
             SoftwareUpdate.AutomaticallyInstallMacOSUpdates = true;
             NSGlobalDomain.AppleICUForce24HourTime = true;
