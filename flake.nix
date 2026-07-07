@@ -103,6 +103,7 @@
             "warp"
             "visual-studio-code"
             "mongodb-compass"
+            "session-manager-plugin"
           ];
 
           homebrew.brews = [
